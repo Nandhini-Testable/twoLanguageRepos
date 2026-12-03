@@ -398,5 +398,57 @@
   "prose": {
     "singleProjectAnswerKey": "Root dataset.json is the branch answer key for the integrated monorepo. python-corpus/dataset.json remains the Python corpus sub-answer-key for in-corpus self-checks.",
     "mergeReport": "MERGE_REPORT.md"
+  },
+  "expectedFindingsAppendix": {
+    "addedOnBranch": "PY_C_CPP",
+    "fixturePullRequests": [
+      "https://github.com/Prathikshatestable/Multi_Language/pull/1",
+      "https://github.com/Prathikshatestable/Multi_Language/pull/2",
+      "https://github.com/Prathikshatestable/Multi_Language/pull/3",
+      "https://github.com/Prathikshatestable/Multi_Language/pull/4"
+    ],
+    "performancePythonOnly": {
+      "root": "python-corpus/performance_fixtures",
+      "scenarios": [
+        "n_plus_one",
+        "nested_loops",
+        "allocation_in_loop",
+        "race_condition",
+        "high_complexity",
+        "circular_dependency",
+        "unused_imports"
+      ],
+      "partialTests": "python-corpus/performance_fixtures/tests/test_perf_partial.py",
+      "churnCommits": "additional commits on feat/test-data-performance before merge"
+    },
+    "securityRepositoryWide": {
+      "secretScanFixtures": "security-fixtures/config.sample.env",
+      "secretScanJson": "security-fixtures/settings.sample.json",
+      "secretsBaseline": ".secrets.baseline",
+      "baselineApprovesOnly": "AWS Access Key sample in config.sample.env",
+      "stillDetectable": [
+        "security-fixtures/settings.sample.json private key and passwords",
+        "security-fixtures/config.sample.env ADMIN_PASSWORD, ORDERLAB_API_KEY, ROTATION_TOKEN"
+      ],
+      "historicalSecret": "security-fixtures/history_leak.sample.env added then deleted (PR #4 history retained)",
+      "iacTerraform": [
+        "infra/security-fixtures/sg_open_ssh.tf",
+        "infra/security-fixtures/sg_open_rdp.tf",
+        "infra/security-fixtures/s3_unencrypted_public.tf"
+      ],
+      "iacKubernetes": "infra/security-fixtures/k8s_privileged_root.yaml"
+    },
+    "complianceFerpaCoppaPythonOnly": {
+      "root": "python-corpus/compliance-fixtures",
+      "studentData": "python-corpus/compliance-fixtures/students.sample.json",
+      "piiLogging": "python-corpus/compliance-fixtures/student_logger.py"
+    },
+    "soc2GitHubProcess": {
+      "status": "incomplete",
+      "blockers": [
+        "Requires teammate PR approvals (2) — not self-approved in this session",
+        "Requires Admin and Write collaborators added by a repository admin"
+      ]
+    }
   }
 }
