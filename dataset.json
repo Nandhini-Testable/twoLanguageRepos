@@ -408,7 +408,7 @@
       "https://github.com/Prathikshatestable/Multi_Language/pull/4"
     ],
     "performancePythonOnly": {
-      "root": "python-corpus/performance_fixtures",
+      "root": "python-corpus/packages/domain/src/orderlab/perf",
       "scenarios": [
         "n_plus_one",
         "nested_loops",
@@ -418,7 +418,7 @@
         "circular_dependency",
         "unused_imports"
       ],
-      "partialTests": "python-corpus/performance_fixtures/tests/test_perf_partial.py",
+      "partialTests": "python-corpus/tests/test_perf_partial.py",
       "churnCommits": "additional commits on feat/test-data-performance before merge"
     },
     "securityRepositoryWide": {

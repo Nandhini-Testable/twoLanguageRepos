@@ -5,7 +5,7 @@ import ssl
 import xml.etree.ElementTree as unused_xml
 import zlib
 
-from performance_fixtures.high_complexity import route_shipment
+from orderlab.perf.high_complexity import route_shipment
 
 
 def discounted_parcel(weight_kg: float) -> str:

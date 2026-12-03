@@ -1,9 +1,9 @@
-"""Partial coverage only — several performance fixtures intentionally untested."""
+"""Partial coverage only — several orderlab.perf fixtures intentionally untested."""
 
 import pytest
 
-from performance_fixtures.high_complexity import route_shipment
-from performance_fixtures.n_plus_one import fetch_labels_for_ids
+from orderlab.perf.high_complexity import route_shipment
+from orderlab.perf.n_plus_one import fetch_labels_for_ids
 
 
 def test_n_plus_one_returns_expected_labels():
