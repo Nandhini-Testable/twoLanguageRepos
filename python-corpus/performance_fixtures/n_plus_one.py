@@ -3,7 +3,7 @@
 
 class _FakeRepository:
     def __init__(self) -> None:
-        self._rows = {i: {"id": i, "label": f"row-{i}"} for i in range(1, 51)}
+        self._rows = {i: {"id": i, "label": f"row-{i}", "tier": "bronze"} for i in range(1, 51)}
 
     def get_row(self, row_id: int) -> dict:
         return self._rows[row_id]
