@@ -1,0 +1,11 @@
+{
+  "environment": "fixture",
+  "database": {
+    "user": "fixture_user",
+    "password": "fake-db-password-not-real-91c0"
+  },
+  "integrations": {
+    "webhookSigningSecret": "whsec_fixture_not_real_abcdef0123456789"
+  },
+  "pemHeaderSample": "-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEAfakefixtureonlynotreal0000000000000000000000\n-----END RSA PRIVATE KEY-----"
+}
