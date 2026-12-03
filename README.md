@@ -12,7 +12,7 @@ Multi_Language/
 │   └── packages/domain/src/orderlab/platform/cjson_native.py  # uses ctypes bridge
 ├── cjson-ccpp-golden/          # Upstream cJSON sources, CMake tests, fixtures
 ├── scripts/build_native.*      # Root native build
-└── .github/workflows/ci.yml    # Build libcjson + Python + cJSON tests
+└── build/github-actions-ci.yml # CI workflow template (see CI/CD section)
 ```
 
 **Integration path:** Python → `multilang_cjson.bridge` → `ctypes` → **libcjson** (compiled from `cjson-ccpp-golden/cJSON.c`) → JSON parse/print.
@@ -100,6 +100,16 @@ tiers = load_tier_discounts('{"standard": 0.0, "gold": 0.1}')
 | `python-corpus/` | [python-corpus-testing-](https://github.com/Nandhini-Testable/python-corpus-testing-) @ `PY_V312_SETUPTOOLS_PIP_MICRO_130_METRICS` |
 | `cjson-ccpp-golden/` | [cjson-ccpp-golden](https://github.com/Prathikshatestable/cjson-ccpp-golden) @ `master` |
 | `integration/` | ctypes bindings and cross-language tests |
+
+## CI/CD (GitHub Actions)
+
+The workflow definition lives at **`build/github-actions-ci.yml`**. To enable Actions on GitHub:
+
+1. In the repo, create **`.github/workflows/ci.yml`**
+2. Paste the contents of **`build/github-actions-ci.yml`**
+3. Commit on branch **`PY_C_CPP`**
+
+(Git pushes that touch `.github/workflows/` may require a token with the **`workflow`** OAuth scope.)
 
 ## Default branch
 

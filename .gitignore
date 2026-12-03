@@ -1,4 +1,5 @@
-build/
+build/*
+!build/github-actions-ci.yml
 build/cjson-upstream/
 __pycache__/
 *.py[cod]
