@@ -1,0 +1,12 @@
+build/
+build/cjson-upstream/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+*.dll
+*.so
+*.dylib
+!.github/

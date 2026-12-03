@@ -31,3 +31,14 @@ No exact duplicate files were removed. The two root `README.md` files are differ
 - All Python corpus files live under `python-corpus/` unchanged except `.git`.
 - All cJSON golden files live under `cjson-ccpp-golden/` unchanged except `.git`.
 - No shared `infra/` or `tests/` collision at repository root (each tree keeps its own).
+
+## Integration layer (unified project)
+
+| Addition | Purpose |
+|----------|---------|
+| Root `CMakeLists.txt` | Builds shared **libcjson** from `cjson-ccpp-golden/cJSON.c` |
+| `integration/multilang_cjson/` | **ctypes** bindings (`parse_json_object`) |
+| `orderlab/platform/cjson_native.py` | OrderLab calls native cJSON for tier JSON |
+| `integration/tests/`, `test_cjson_native_integration.py` | Cross-language tests |
+| `.github/workflows/ci.yml` | Build native lib + Python + upstream cJSON tests |
+| Default branch **`PY_C_CPP`** | Replaces `Python_C/CPP` (slash) |

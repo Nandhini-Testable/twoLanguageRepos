@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-language"
+version = "1.0.0"
+description = "Integrated Python (OrderLab) + cJSON C library monorepo"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["integration"]
+include = ["multilang_cjson*"]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "integration",
+  "python-corpus/packages/domain/src",
+  "python-corpus/packages/contracts/src",
+  "python-corpus/services/gateway_service/src",
+  "python-corpus/services/order_service/src",
+  "python-corpus/services/pricing_service/src",
+]
+testpaths = ["integration/tests", "python-corpus/tests"]
+addopts = "-q"
