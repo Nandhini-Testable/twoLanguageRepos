@@ -18,6 +18,7 @@ Source trees stay in **separate top-level folders** so paths and build files fro
 | `CMakeLists.txt`, `Makefile`, `pyproject.toml` | **Root** native + Python orchestration |
 | `integration/` | **ctypes** bindings + **C++ bridge** (`integration/cpp/`) |
 | `scripts/build_native.*` | Build into `cmake-out/` (`libcjson` + `libmultilang_cjson_cpp`) |
+| `dataset.json` (repo root) | Single answer key covering **Python** (`components.python`) and **C/C++** (`components.ccpp`) |
 | `.github/workflows/ci.yml` | CI: build native libs, integration tests, corpus tests, upstream cJSON tests |
 
 **Runtime call chain:** Python (`multilang_cjson`, OrderLab `cjson_native.py`) → **ctypes** → **`libmultilang_cjson_cpp`** (C++) → **cJSON** (C).

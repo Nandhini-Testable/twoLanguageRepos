@@ -1,4 +1,4 @@
-﻿name: Multi_Language CI
+name: Multi_Language CI
 
 on:
   push:

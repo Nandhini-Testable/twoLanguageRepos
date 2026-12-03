@@ -18,7 +18,7 @@ Multi_Language/
 
 **Integration path:** Python → `multilang_cjson.bridge` → `ctypes` → **`libmultilang_cjson_cpp`** (C++) → **cJSON** (C).
 
-See [MERGE_REPORT.md](./MERGE_REPORT.md) for merge provenance and duplicate analysis.
+See [MERGE_REPORT.md](./MERGE_REPORT.md) for merge provenance and duplicate analysis. Branch answer key: root [`dataset.json`](./dataset.json) (Python + C/C++).
 
 ## Prerequisites
 
