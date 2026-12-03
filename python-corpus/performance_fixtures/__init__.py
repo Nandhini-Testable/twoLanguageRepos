@@ -1,0 +1,1 @@
+"""Synthetic performance fixtures package (not part of OrderLab runtime)."""
