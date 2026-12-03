@@ -7,12 +7,22 @@
 | Python | `Nandhini-Testable/python-corpus-testing-` | `PY_V312_SETUPTOOLS_PIP_MICRO_130_METRICS` | `75ddcba1` |
 | C/C++ | `Prathikshatestable/cjson-ccpp-golden` | `master` | (imported at merge time) |
 
-## Layout
+## Repository model (unified monorepo)
 
-Both codebases are kept as **sibling top-level directories** so nothing is overwritten:
+Source trees stay in **separate top-level folders** so paths and build files from each import are never overwritten. **Root-level integration** ties them into one buildable Python + C + C++ stack:
 
-- `python-corpus/` — full Python corpus (135 tracked files)
-- `cjson-ccpp-golden/` — full cJSON C/C++ golden project (223 tracked files)
+| Path | Role |
+|------|------|
+| `python-corpus/` | Full Python corpus (~135 tracked files), own infra/tests/config |
+| `cjson-ccpp-golden/` | Upstream cJSON (~223 tracked files), own CMake/Makefile |
+| `CMakeLists.txt`, `Makefile`, `pyproject.toml` | **Root** native + Python orchestration |
+| `integration/` | **ctypes** bindings + **C++ bridge** (`integration/cpp/`) |
+| `scripts/build_native.*` | Build `libcjson` + `libmultilang_cjson_cpp` |
+| `.github/workflows/ci.yml` | CI: build native libs, integration tests, corpus tests, upstream cJSON tests |
+
+**Runtime call chain:** Python (`multilang_cjson`, OrderLab `cjson_native.py`) → **ctypes** → **`libmultilang_cjson_cpp`** (C++) → **cJSON** (C).
+
+**Default git branch:** `PY_C_CPP` (replaces `Python_C/CPP`, which used a `/` and broke URL/clone-by-branch tooling).
 
 ## Duplicate analysis (pre-merge, flat path comparison)
 
@@ -24,21 +34,15 @@ Compared every relative file path between the two trees:
 | Exact content duplicates (same SHA-256) | 0 |
 | Same path, different content | 1 (`README.md`) |
 
-No exact duplicate files were removed. The two root `README.md` files are different; each original README is preserved inside its respective subdirectory (`python-corpus/README.md`, `cjson-ccpp-golden/README.md`).
+No exact duplicate files were removed. Each original README remains under its subtree (`python-corpus/README.md`, `cjson-ccpp-golden/README.md`).
 
 ## Post-merge verification
 
-- All Python corpus files live under `python-corpus/` unchanged except `.git`.
-- All cJSON golden files live under `cjson-ccpp-golden/` unchanged except `.git`.
-- No shared `infra/` or `tests/` collision at repository root (each tree keeps its own).
+- Python corpus files remain under `python-corpus/` (layout preserved).
+- cJSON golden files remain under `cjson-ccpp-golden/` (layout preserved).
+- Root `integration/` and `integration/cpp/` provide cross-language glue not present in either source repo alone.
+- CI proves build + `pytest` integration on `ubuntu-latest` when Actions is enabled on `PY_C_CPP`.
 
-## Integration layer (unified project)
+## C++ in this repository
 
-| Addition | Purpose |
-|----------|---------|
-| Root `CMakeLists.txt` | Builds shared **libcjson** from `cjson-ccpp-golden/cJSON.c` |
-| `integration/multilang_cjson/` | **ctypes** bindings (`parse_json_object`) |
-| `orderlab/platform/cjson_native.py` | OrderLab calls native cJSON for tier JSON |
-| `integration/tests/`, `test_cjson_native_integration.py` | Cross-language tests |
-| `.github/workflows/ci.yml` | Build native lib + Python + upstream cJSON tests |
-| Default branch **`PY_C_CPP`** | Replaces `Python_C/CPP` (slash) |
+cJSON itself is C (`.c` / `.h`). **C++ coverage** comes from `integration/cpp/cjson_cpp_bridge.cpp`, which wraps cJSON behind a stable C ABI for Python. That is the intentional C++ surface for tooling and coverage, in addition to the vendored C library under `cjson-ccpp-golden/`.

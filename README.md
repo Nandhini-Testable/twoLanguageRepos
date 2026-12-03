@@ -1,21 +1,22 @@
 # Multi_Language
 
-A **unified** Python + C monorepo: the **OrderLab** Python corpus calls the **cJSON** C library through **ctypes** bindings built from `cjson-ccpp-golden/`.
+A **unified** Python + C++ + C monorepo: the **OrderLab** Python corpus calls cJSON through a **C++ bridge** (`integration/cpp/`) and **ctypes** (`integration/multilang_cjson/`), with sources from `cjson-ccpp-golden/`.
 
 ## Architecture
 
 ```
 Multi_Language/
-├── CMakeLists.txt              # Builds shared libcjson from cjson-ccpp-golden/cJSON.c
+├── CMakeLists.txt              # Builds libcjson + libmultilang_cjson_cpp
+├── integration/cpp/            # C++ wrapper with C ABI (cjson_cpp_bridge.cpp)
 ├── integration/multilang_cjson # ctypes bridge (parse_json_object, parse_json_text)
 ├── python-corpus/              # OrderLab Python corpus (unchanged layout)
 │   └── packages/domain/src/orderlab/platform/cjson_native.py  # uses ctypes bridge
 ├── cjson-ccpp-golden/          # Upstream cJSON sources, CMake tests, fixtures
 ├── scripts/build_native.*      # Root native build
-└── build/github-actions-ci.yml # CI workflow template (see CI/CD section)
+└── .github/workflows/ci.yml    # GitHub Actions (build + integration + corpus tests)
 ```
 
-**Integration path:** Python → `multilang_cjson.bridge` → `ctypes` → **libcjson** (compiled from `cjson-ccpp-golden/cJSON.c`) → JSON parse/print.
+**Integration path:** Python → `multilang_cjson.bridge` → `ctypes` → **`libmultilang_cjson_cpp`** (C++) → **cJSON** (C).
 
 See [MERGE_REPORT.md](./MERGE_REPORT.md) for merge provenance and duplicate analysis.
 
@@ -32,7 +33,7 @@ See [MERGE_REPORT.md](./MERGE_REPORT.md) for merge provenance and duplicate anal
 
 ```bash
 ./scripts/build_native.sh
-# -> build/lib/libcjson.so (or .dylib on macOS)
+# -> build/lib/libcjson.so and build/lib/libmultilang_cjson_cpp.so
 ```
 
 ### Windows (PowerShell)
@@ -103,14 +104,10 @@ tiers = load_tier_discounts('{"standard": 0.0, "gold": 0.1}')
 
 ## CI/CD (GitHub Actions)
 
-The workflow definition lives at **`build/github-actions-ci.yml`**. To enable Actions on GitHub:
+**`.github/workflows/ci.yml`** on branch **`PY_C_CPP`**: builds native libraries, runs integration tests (including Python → C++ → C), Python corpus tests, and upstream cJSON `ctest`.
 
-1. In the repo, create **`.github/workflows/ci.yml`**
-2. Paste the contents of **`build/github-actions-ci.yml`**
-3. Commit on branch **`PY_C_CPP`**
-
-(Git pushes that touch `.github/workflows/` may require a token with the **`workflow`** OAuth scope.)
+`build/github-actions-ci.yml` is a copy of the same workflow for documentation/backup.
 
 ## Default branch
 
-**`PY_C_CPP`** (replaces `Python_C/CPP` slash branch for URL/tooling compatibility).
+**`PY_C_CPP`** only (legacy `Python_C/CPP` slash branch removed for URL and clone-by-branch compatibility).

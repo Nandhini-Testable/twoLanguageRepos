@@ -3,7 +3,7 @@ from __future__ import annotations
 import ctypes
 import json
 
-from multilang_cjson._native import _configure, library_available, load_library
+from multilang_cjson._native import _configure, library_available, load_cpp_library, load_library, uses_cpp_bridge
 
 
 class CJsonNotBuiltError(RuntimeError):
@@ -18,7 +18,17 @@ def parse_json_text(text: str) -> str:
             "libcjson is not built. Run scripts/build_native.sh or scripts/build_native.ps1 from the repo root."
         )
     _configure(lib)
-    parsed = lib.cJSON_Parse(text.encode("utf-8"))
+    encoded = text.encode("utf-8")
+    if uses_cpp_bridge() and lib is load_cpp_library():
+        printed = lib.multilang_cpp_normalize_json(encoded)
+        if not printed:
+            raise ValueError("multilang_cpp_normalize_json failed")
+        try:
+            return ctypes.string_at(printed).decode("utf-8")
+        finally:
+            lib.multilang_cpp_free(printed)
+
+    parsed = lib.cJSON_Parse(encoded)
     if not parsed:
         raise ValueError("cJSON_Parse failed")
     try:
