@@ -33,4 +33,4 @@ set_target_properties(multilang_cjson_cpp PROPERTIES
 )
 
 # Upstream cJSON tests remain under cjson-ccpp-golden/ and can be built with:
-#   cmake -S cjson-ccpp-golden -B build/cjson-upstream && cmake --build build/cjson-upstream
+#   cmake -S cjson-ccpp-golden -B cmake-out/cjson-upstream && cmake --build cmake-out/cjson-upstream

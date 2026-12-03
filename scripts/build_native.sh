@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cmake -S "$ROOT" -B "$ROOT/build" -DCMAKE_BUILD_TYPE=Release
-cmake --build "$ROOT/build" --config Release
-echo "Built libcjson and libmultilang_cjson_cpp under $ROOT/build/lib"
+OUT="$ROOT/cmake-out"
+cmake -S "$ROOT" -B "$OUT" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$OUT" --config Release --target cjson multilang_cjson_cpp
+echo "Built libcjson and libmultilang_cjson_cpp under $OUT/lib"

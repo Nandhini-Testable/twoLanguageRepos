@@ -12,14 +12,15 @@ def repo_root() -> Path:
 
 
 def _library_candidates(base_names: list[str]) -> list[Path]:
-    build = repo_root() / "build"
-    lib = build / "lib"
+    """Native artifacts live under cmake-out/ (not build/, which holds only repo metadata)."""
+    cmake_out = repo_root() / "cmake-out"
+    lib = cmake_out / "lib"
     candidates: list[Path] = []
     for name in base_names:
         candidates.append(lib / name)
-        candidates.append(build / name)
-        candidates.append(build / "Release" / name)
-        candidates.append(build / "Debug" / name)
+        candidates.append(cmake_out / name)
+        for sub in ("Release", "Debug", "lib/Release", "lib/Debug", "bin/Release", "bin/Debug"):
+            candidates.append(cmake_out / sub / name)
     env = os.environ.get("MULTILANG_CJSON_LIBRARY", "").strip()
     if env:
         candidates.insert(0, Path(env))

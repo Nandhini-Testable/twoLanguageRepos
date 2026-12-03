@@ -15,7 +15,7 @@ def parse_json_text(text: str) -> str:
     lib = load_library()
     if lib is None:
         raise CJsonNotBuiltError(
-            "libcjson is not built. Run scripts/build_native.sh or scripts/build_native.ps1 from the repo root."
+            "Native libraries are not built. Run scripts/build_native.sh or scripts/build_native.ps1 from the repo root."
         )
     _configure(lib)
     encoded = text.encode("utf-8")

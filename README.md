@@ -33,21 +33,21 @@ See [MERGE_REPORT.md](./MERGE_REPORT.md) for merge provenance and duplicate anal
 
 ```bash
 ./scripts/build_native.sh
-# -> build/lib/libcjson.so and build/lib/libmultilang_cjson_cpp.so
+# -> cmake-out/lib/libcjson.so and cmake-out/lib/libmultilang_cjson_cpp.so
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
 .\scripts\build_native.ps1
-# -> build\lib\cjson.dll
+# -> cmake-out\lib\cjson.dll and multilang_cjson_cpp.dll (both targets built)
 ```
 
 Alternatively:
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
+cmake -S . -B cmake-out -DCMAKE_BUILD_TYPE=Release
+cmake --build cmake-out --target cjson multilang_cjson_cpp
 ```
 
 ## Install Python packages (corpus + integration)
@@ -104,9 +104,7 @@ tiers = load_tier_discounts('{"standard": 0.0, "gold": 0.1}')
 
 ## CI/CD (GitHub Actions)
 
-**`.github/workflows/ci.yml`** on branch **`PY_C_CPP`**: builds native libraries, runs integration tests (including Python → C++ → C), Python corpus tests, and upstream cJSON `ctest`.
-
-`build/github-actions-ci.yml` is a copy of the same workflow for documentation/backup.
+**`.github/workflows/ci.yml`** on branch **`PY_C_CPP`**: builds native libraries into `cmake-out/`, runs integration tests (including Python → C++ → C), Python corpus tests, and upstream cJSON `ctest`.
 
 ## Default branch
 

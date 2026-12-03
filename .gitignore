@@ -1,6 +1,4 @@
-build/*
-!build/github-actions-ci.yml
-build/cjson-upstream/
+cmake-out/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -10,4 +8,3 @@ venv/
 *.dll
 *.so
 *.dylib
-!.github/
